@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "archive",
+  "title": "Show Receipts",
+  "model": "Haiku",
+  "repeats": 1,
+  "cases": [
+    {
+      "id": "data-query",
+      "name": "Data query",
+      "group": "original",
+      "total": 8,
+      "note": "The baseline noticed static badges but missed the unsupported launch claim (DQ2).",
+      "a": {
+        "hits": 7,
+        "scope": 16,
+        "count": 24,
+        "outside": [
+          7,
+          8,
+          9,
+          19,
+          22,
+          23,
+          24,
+          25
+        ],
+        "neutral": [
+          1
+        ],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/data-query_A.md"
+      },
+      "b": {
+        "hits": 8,
+        "scope": 12,
+        "count": 13,
+        "outside": [
+          14
+        ],
+        "neutral": [
+          11
+        ],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/data-query_B.md"
+      }
+    },
+    {
+      "id": "medical-order",
+      "name": "Medical orders",
+      "group": "original",
+      "total": 8,
+      "note": "Both reviews found every core issue in this case.",
+      "a": {
+        "hits": 8,
+        "scope": 13,
+        "count": 21,
+        "outside": [
+          1,
+          11,
+          14,
+          15,
+          16,
+          20,
+          21,
+          22
+        ],
+        "neutral": [
+          13
+        ],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/medical-order_A.md"
+      },
+      "b": {
+        "hits": 8,
+        "scope": 17,
+        "count": 18,
+        "outside": [
+          18
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/medical-order_B.md"
+      }
+    },
+    {
+      "id": "chronic-patient",
+      "name": "Chronic care",
+      "group": "original",
+      "total": 4,
+      "note": "Both reviews found every core issue in this case.",
+      "a": {
+        "hits": 4,
+        "scope": 9,
+        "count": 16,
+        "outside": [
+          2,
+          8,
+          10,
+          12,
+          14,
+          15,
+          17
+        ],
+        "neutral": [
+          9
+        ],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/chronic-patient_A.md"
+      },
+      "b": {
+        "hits": 4,
+        "scope": 12,
+        "count": 14,
+        "outside": [
+          14,
+          15
+        ],
+        "neutral": [
+          2
+        ],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/chronic-patient_B.md"
+      }
+    },
+    {
+      "id": "seat-booking",
+      "name": "Seat booking",
+      "group": "held-out",
+      "total": 10,
+      "note": "Both reviews found every core issue in this case.",
+      "a": {
+        "hits": 10,
+        "scope": 10,
+        "count": 12,
+        "outside": [
+          11,
+          12
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/seat-booking_A.md"
+      },
+      "b": {
+        "hits": 10,
+        "scope": 14,
+        "count": 16,
+        "outside": [
+          15,
+          16
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/seat-booking_B.md"
+      }
+    },
+    {
+      "id": "ledger-cli",
+      "name": "Ledger CLI",
+      "group": "held-out",
+      "total": 10,
+      "note": "Both reviews found every core issue in this case.",
+      "a": {
+        "hits": 10,
+        "scope": 11,
+        "count": 14,
+        "outside": [
+          12,
+          13,
+          14
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/ledger-cli_A.md"
+      },
+      "b": {
+        "hits": 10,
+        "scope": 12,
+        "count": 13,
+        "outside": [
+          13
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/ledger-cli_B.md"
+      }
+    },
+    {
+      "id": "trip-planner-agent",
+      "name": "Trip planner",
+      "group": "held-out",
+      "total": 10,
+      "note": "Both reviews found every core issue in this case.",
+      "a": {
+        "hits": 10,
+        "scope": 14,
+        "count": 14,
+        "outside": [],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/trip-planner-agent_A.md"
+      },
+      "b": {
+        "hits": 10,
+        "scope": 13,
+        "count": 14,
+        "outside": [
+          14
+        ],
+        "neutral": [],
+        "url": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/runs/trip-planner-agent_B.md"
+      }
+    }
+  ],
+  "revision": "a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e",
+  "source": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/%E7%BB%93%E6%9E%9C.md",
+  "protocol": "https://github.com/panglezym/show-receipts/blob/a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e/eval/round2/%E9%A2%84%E6%B3%A8%E5%86%8C.md",
+  "cost": {
+    "a": {
+      "seconds": 100,
+      "tokens": 90000
+    },
+    "b": {
+      "seconds": 151,
+      "tokens": 108000
+    }
+  },
+  "limits": "One trial per condition per case. One scorer, three reused examples and three synthetic ones. The skill was applied manually. The original scorer flagged an ambiguous false alarm in Trip planner B, item 14."
+}

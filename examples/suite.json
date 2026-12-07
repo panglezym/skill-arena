@@ -1,0 +1,10 @@
+{
+ "title":"Support routing",
+ "task":"Return the matching labels from billing, login, cancellation. Include every applicable label.",
+ "cases":[
+ {"id":"duplicate","name":"Duplicate payment","input":"I was charged twice.","expected":["billing"]},
+ {"id":"password","name":"Recovery link","input":"The login reset expired.","expected":["login"]},
+ {"id":"combo","name":"Refund and cancel","input":"Cancel the renewal and refund my card.","expected":["billing","cancellation"]},
+ {"id":"ambiguous","name":"Ambiguous wording","input":"I forgot my password for the billing portal.","expected":["login"]}
+ ]
+}
