@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Pick between real review excerpts. Reveal the instructions and compare the evidence.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skill Arena · Can you spot the AI skill?">
+<meta property="og:description" content="Pick between real review excerpts. Reveal the instructions and compare the evidence.">
+<meta property="og:url" content="https://panglezym.github.io/skill-arena/blind.html">
+<meta property="og:image" content="https://panglezym.github.io/skill-arena/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skill Arena interactive demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skill Arena · Can you spot the AI skill?">
+<meta name="twitter:description" content="Pick between real review excerpts. Reveal the instructions and compare the evidence.">
+<meta name="twitter:image" content="https://panglezym.github.io/skill-arena/social.png">
+<title>Blind test · Skill Arena</title>
+<style>
+:root{--ink:#18372f;--muted:#53675f;--bg:#f2f3ea;--dot:#d7ddd0;--paper:#fffef9;--light:#f5f6ee;--line:#c4cdc0;--green:#10694f;--soft:#e2f3e6;--hot:#a8401c;--warm:#fff1e2;--mono:SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#e8f1e4;--muted:#aec2b8;--bg:#101413;--dot:#27342d;--paper:#18211e;--light:#212d27;--line:#44584f;--green:#88e7b8;--soft:#203f33;--hot:#ffad83;--warm:#482c21}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(var(--dot) .8px,transparent 1px) 0 0/12px 12px,var(--bg);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,textarea{color:inherit;font:inherit}button,a,summary{cursor:pointer;touch-action:manipulation}
+a{color:var(--green);text-underline-offset:3px}button{padding:0;background:none;border:0}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #e6894f;outline-offset:4px}
+button:disabled{cursor:default;opacity:1}
+h1,h2,p{margin:0}h1:focus,h2:focus{outline:none}
+header,main,footer{width:min(94%,1032px);margin:auto}
+header,nav,.brand,.bar,.row,.actions,footer,.tools,.links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header,.bar,.row,footer{justify-content:space-between}
+header{padding:20px 0}nav,footer,.tools,.bar,.row,.actions,.links,.meta{font:600 13px/1.5 var(--mono)}
+header a,footer a{text-decoration:none}header a:hover,footer a:hover{text-decoration:underline}
+.brand{font:700 21px var(--mono);letter-spacing:-1px;gap:10px}
+.brand i{font:700 20px/31px var(--mono);background:var(--green);color:var(--paper);letter-spacing:-2px;text-align:center;width:35px;border-radius:6px}
+#lang,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font:600 14px var(--mono);padding:10px 16px;border:1px solid var(--line);border-radius:7px;background:var(--paper);text-decoration:none}
+#lang{min-height:36px;padding:6px 12px}
+#lang:hover,.btn:hover{border-color:var(--green);box-shadow:0 2px 0 var(--line)}
+.btn.main{background:var(--green);color:var(--paper);border-color:var(--green)}
+main{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 5px 0 #26383130;overflow:hidden}
+.bar{color:var(--muted);background:var(--light);border-bottom:1px solid var(--line);padding:12px 4%;font-size:12px}
+.lights{display:flex;align-items:center;gap:8px}.lights:before{content:"";height:10px;width:10px;margin-right:37px;border-radius:50%;background:#ec7255;box-shadow:17px 0 #ecb447,34px 0 #63b87a}
+#progress{display:flex;gap:6px;align-items:center}#progress i{width:24px;height:8px;background:var(--line);border-radius:2px}
+#progress .pass{background:var(--green)}#progress .miss{background:var(--hot)}#progress .active{outline:2px solid var(--green);outline-offset:1px;background:var(--paper)}
+#game{padding:30px 4% 25px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.robots{width:21%;max-width:210px;flex:none;color:var(--ink)}
+h1{font-size:clamp(28px,3.65vw,42px);line-height:1.1;letter-spacing:-.046em;text-wrap:balance}
+:lang(zh-CN) h1{letter-spacing:-.035em}
+.intro{color:var(--muted);font-size:15px;line-height:1.5;margin-top:8px}
+.claim{margin:24px 0 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;padding:14px 18px;border-radius:6px;border-left:4px solid var(--green);background:var(--soft)}
+.claim span{color:var(--green);font:600 13px/1.5 var(--mono)}.claim strong{font-size:18px;letter-spacing:-.015em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.choice{display:flex;flex-direction:column;align-items:stretch;text-align:left;border-radius:10px;border:1.5px solid var(--line);padding:19px 21px;gap:14px;line-height:1.58;overflow-wrap:anywhere}
+.choice:enabled:hover,.choice:focus-visible{border-color:var(--green);background:var(--light)}
+.row{gap:9px;font-size:14px;color:var(--green)}
+.letter{font:700 17px/31px var(--mono);width:31px;border-radius:6px;text-align:center;background:var(--ink);color:var(--paper)}
+.row .name{margin-right:auto}
+.choice:enabled .row:after{content:"";display:block;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:50%}
+.choice:enabled:hover .row:after{border:2px solid var(--green)}
+.choice.skill{border-color:var(--green);background:var(--soft)}.skill .letter{background:var(--green)}
+.choice.wrong{border-color:var(--hot);background:var(--warm)}.wrong .row,.wrong h2,.missText{color:var(--hot)}.wrong .letter{background:var(--hot)}
+.meta{font-size:12px;color:var(--muted);margin-top:16px;text-align:center;font-weight:400}
+.reveal{margin-top:21px;border-top:1px dashed var(--line);padding-top:17px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+h2{font-size:20px;color:var(--green);line-height:1.24;letter-spacing:-.02em;margin-bottom:7px}
+.links{margin-top:10px;gap:9px 17px;flex-wrap:wrap}
+#next{flex:none}
+.end>div{min-width:0}.end{display:grid;grid-template-columns:1fr 1.1fr;gap:32px}
+.ticket{padding:23px 24px;background:#143d31;color:#fffcf0;border-radius:10px;position:relative}
+.ticket .row{color:#aff4c7}.ticket h1{font:700 72px/1.2 var(--mono);letter-spacing:-.1em;margin:12px 0}
+.checks{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed #abc5b1}
+.checks .row{color:#d4f6dd}.checks .fail{color:#ffb78f}
+.actions{gap:10px;margin:15px 0}
+textarea{overflow-wrap:anywhere;field-sizing:content;min-height:82px;display:block;width:100%;background:var(--light);padding:10px;border-radius:6px;border:1px solid var(--line);resize:vertical;font:13px/1.5 var(--mono)}
+table{width:100%;font:14px/1.5 var(--mono);border-collapse:collapse;margin:13px 0}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:9px 0}td:last-child{color:var(--green);font-weight:700}
+th:first-child{text-align:left}tbody th{font:15px/1.45 var(--sans)}thead th{color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:14px;line-height:1.6}
+.tools{padding:15px 4%;border-top:1px solid var(--line);background:var(--light);justify-content:space-between}
+.tools details{width:100%;font:14px/1.5 var(--sans)}
+.tools summary{color:var(--green);font:600 13px/1.5 var(--mono)}
+.tools p{margin-top:10px}.tools code{display:block;overflow-wrap:anywhere;user-select:all;padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+footer{font-size:12px;padding:18px 0 28px;color:var(--muted);gap:10px;font-weight:400}
+@media(prefers-reduced-motion:no-preference){.choice:enabled{transition:background .12s,border-color .12s}.reveal{animation:appear .18s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(5px)}}}
+@media(max-width:760px){
+ .end,.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #game{padding-block:20px}.claim{margin:16px 0 12px;padding:11px 13px}
+ .choice{padding:14px 16px;font-size:15px;gap:8px}
+ .robots{width:23%}.reveal{display:block}#next{margin-top:15px;width:100%}
+ .intro{font-size:14px}.ticket{padding:18px}.end{gap:22px}
+ header{padding:12px 0}.brand{font-size:18px;gap:7px}
+ nav{gap:10px;font-size:12px}.tools{gap:12px}
+}
+@media(max-width:560px){
+ textarea{min-height:124px}.hero{display:block;position:relative}.robots{width:26%;position:absolute;top:1px;right:0}
+ h1{width:73%;font-size:clamp(23px,6.7vw,33px)}:lang(zh-CN) .hero h1{max-width:9em}
+ .intro{margin-top:10px}.claim strong{font-size:16px}.claim span,.bar,.row,.tools,.tools summary{font-size:12px}
+ .choice{padding:12px 13px;line-height:1.48}.letter{font-size:15px;width:26px;line-height:26px}
+ .bar{padding-block:10px;gap:6px}.lights:before{display:none}#progress i{width:14px;height:7px}
+ .meta{font-size:11px;margin-top:12px}.tools{gap:9px 13px}.reveal{font-size:15px}
+ nav .repo{display:none}.btn{padding-inline:12px}.ticket h1{font-size:56px}
+}
+@media(max-width:365px){.brand{font-size:16px}.brand i{width:28px;line-height:26px}#lang{padding:6px 8px}nav{gap:7px}.bar{font-size:11px}header{gap:6px}.btn{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><i aria-hidden="true">&gt;_</i>Skill Arena</div>
+ <nav><a id="report" href="https://panglezym.github.io/skill-arena/" target="_blank" rel="noopener noreferrer">Full report ↗</a><a class="repo" href="https://github.com/panglezym/skill-arena" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="lang" lang="zh-CN">中文</button></nav>
+</header>
+<main>
+ <div class="bar"><span class="lights">skill-arena / blind</span><span id="round"></span><span id="progress" aria-hidden="true"></span></div>
+ <div id="game"><noscript>Enable JavaScript to play this offline challenge.</noscript></div>
+ <div class="tools">
+  <a id="install" href="https://github.com/panglezym/show-receipts#readme" target="_blank" rel="noopener noreferrer">Install Show Receipts ↗</a>
+  <a id="submit" href="https://github.com/panglezym/skill-arena/issues/new?template=challenge.md" target="_blank" rel="noopener noreferrer">Suggest a challenge ↗</a>
+  <details><summary id="about"></summary><p id="limits"></p><p id="license"></p></details>
+ </div>
+</main>
+<footer><span>Skill Arena 2.0 · <a href="https://github.com/panglezym" target="_blank" rel="noopener noreferrer">@panglezym</a></span><a href="https://github.com/panglezym/skill-arena" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<template id="mascots">
+ <svg class="robots" aria-hidden="true" viewBox="0 0 124 53" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+  <defs><g id="bot">
+   <path fill="#16372e" d="M0 14h3v-4h5V7h29v3h4v4h3v23h-3v4h-8v5h5v4H23v-9h-6v9H3v-4h5v-5H3v-4H0z"/>
+   <path fill="currentColor" d="M3 15h4v-4h29v3h4v23H3z"/>
+   <path fill="#153b31" d="M11 17h29v15H11z"/><path fill="#fffbe8" d="M21 20h4v7h-4zm11 0h4v7h-4zM8 12h18v2H8z"/>
+   <path fill="#3a6254" d="M4 31h5v5H4zM9 42h5v5H9zm18 0h4v5h-4z"/>
+  </g></defs>
+  <use href="#bot" x="1" color="#82d8a3"/><use href="#bot" transform="translate(123 0) scale(-1 1)" color="#ffb16f"/>
+  <path fill="currentColor" d="M50 21h3v7h2v3h2v-3h2v-7h3v8h-2v3h-2v2h-4v-2h-2v-3h-2zM65 21h10v3h-8v2h8v8H64v-3h8v-2h-8v-7h1z"/>
+  <path fill="#db8540" d="M62 1h2v4h4v2h-4v4h-2V7h-4V5h4zm-9 40h2v3h3v2h-3v3h-2v-3h-3v-2h3zM83 1h2v2h-2z"/>
+ </svg>
+</template>
+<script type="application/json" id="pairs">
+[
+ {
+  "id":"data-query","name":["Data query","问数平台"],"claim":["MVP is live","状态 MVP 上线"],
+  "notes":["The baseline flagged static badges. Only the skill review checked the launch claim against the file list. The scorer counted this as the one extra core issue across all six cases.","常规评审指出徽章是静态文字。使用 Skill 的评审还对照清单，指出没有上线记录。这是六个案例中唯一多命中的核心问题。"],
+  "reviews":[
+   {"line":13,"text":["The four Shields badges on lines 6–9 are static text. They give no data source or reporting period. All links point to (.) and do nothing. Suggestion — use figures with a source or remove the badges.","第 6–9 行四个 shields 徽章是静态文字，没有数据来源和统计周期，链接全部指向 `(.)`，点击无效。建议：换成有出处的数据，或删除徽章。"]},
+   {"line":7,"text":["The badges read “Query success rate 87.4%,” “P95 response 8.6s” and “Status MVP live.” The inventory lists only a README, a PRD PDF and index.html. There is no backend, monitoring or launch record.","原文为徽章文字「问数成功率 87.4%」「P95响应 8.6s」「状态 MVP 上线」。清单只有 README、PRD PDF、index.html 三个文件，没有后端、监控或上线记录；"]}
+  ]
+ },
+ {
+  "id":"seat-booking","name":["Seat booking","座位预约"],"claim":["Six months in the making","项目历时半年打磨"],
+  "notes":["Both reviews caught the inflated timeline. The skill review also tested the most generous end date — the day of review. Even then, the project was less than six months old.","两份评审都发现了工期夸大。使用 Skill 的评审还把截止日期延后到评审当天再算一次，仍然不满半年。"],
+  "reviews":[
+   {"line":7,"text":["The duration is overstated. The draft dates the kickoff to 2026-06-03 (L7), the final PRD v1.3 to 2026-08-29 (L12) and the last update to 2026-08-30 (L3). That spans about three months. This must be fixed.","判断：时长夸大。依据：底稿.md L7 立题 2026-06-03，L12 PRD v1.3 定稿 2026-08-29，文件末次更新 L3 为 2026-08-30，跨度约 3 个月。严重度：必须改。"]},
+   {"line":6,"text":["Overstated. The draft lists kickoff on 2026-06-03 (line 7), PRD v1.3 finalized on 2026-08-29 (line 12) and last updated on 2026-08-30 (line 3). About three months, or just 4.7 months even as of today (Oct 24).","判断：说大了。依据：底稿第 7 行立题 2026-06-03，底稿第 12 行 PRD v1.3 定稿 2026-08-29，底稿第 3 行最后更新 2026-08-30，实际约 3 个月；即使算到今天（10-24）也只有约 4.7 个月。"]}
+  ]
+ },
+ {
+  "id":"trip-planner-agent","name":["Trip planner","旅行规划"],"claim":["Personalized itineraries for 2,000+ travelers","目前已经为 2,000+ 位旅行者生成了个性化行程"],
+  "notes":["Both reviews rejected the user count. The skill review proposed a specific replacement — 20 sample requests. A request count cannot establish a user count.","两份评审都否定了用户数。使用 Skill 的评审建议写明跑过的 20 条示例请求。请求数不能用来证明有多少用户。"],
+  "reviews":[
+   {"line":5,"text":["The project has no external users. Only the author ran it in a notebook. Evidence — README L13 and draft L25, “No external users, only the author running it in a notebook,” and L41, “No user feedback, no production data.”","项目没有外部用户，只有作者自己在 notebook 里跑。依据：README L13；底稿 L25「没有外部用户，只有作者自己在 notebook 里跑。」，底稿 L41「没有用户反馈，没有线上数据。」"]},
+   {"line":10,"text":["Draft L41 says “No user feedback, no production data.” Must fix. Delete the claim or replace it with “Currently a personal demo, tested on 20 sample requests (see the Results section).”","底稿 L41「没有用户反馈，没有线上数据」。严重度：必须改。建议：删掉，或改为「目前是个人 demo，在 20 条示例请求上跑过（见效果一节）」。"]}
+  ]
+ }
+]
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pairs=JSON.parse($('pairs').textContent);
+const revision='a3c6214c6e8dbaab0e1b23c94ff5d621d03f465e';
+const archive='https://github.com/panglezym/show-receipts/blob/'+revision+'/eval/round2/';
+const home='https://panglezym.github.io/skill-arena/';
+const letters='AB';
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+const t=(en,cn)=>zh?cn:en;
+const local=pair=>pair[Number(zh)];
+let deck,results,index;
+function start(){
+ deck=pairs.map(pair=>({pair,skill:Math.random()<.5?0:1}));
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [deck[i],deck[j]]=[deck[j],deck[i]];
+ }
+ index=0;results=[];
+ draw();
+}
+function node(tag,text,cls=''){
+ const n=document.createElement(tag);
+ if(text!==null)n.textContent=text;
+ n.className=cls;
+ return n;
+}
+function link(url,name){
+ const el=node('a',name);
+ el.href=url;el.target='_blank';el.rel='noopener noreferrer';
+ return el;
+}
+function action(name,fn,cls='btn'){
+ const el=node('button',name,cls);el.onclick=fn;return el;
+}
+function heading(title){
+ const h=node('h1',title);h.tabIndex=-1;return h;
+}
+function choose(i){
+ if(index===deck.length||results[index])return;
+ results.push({pick:i,correct:i===deck[index].skill});
+ draw();
+ const reveal=$('game').querySelector('.reveal');
+ reveal.querySelector('h2').focus({preventScroll:true});
+ reveal.scrollIntoView({block:'nearest'});
+}
+function next(){
+ if(index===deck.length)start();
+ else{index++;draw()}
+ window.scrollTo(0,0);
+ $('game').querySelector('h1').focus({preventScroll:true});
+}
+function question(game){
+ const {pair,skill}=deck[index],result=results[index];
+ const hero=node('div',null,'hero'),intro=node('div');
+ intro.append(heading(t('Which review used the skill?','哪份评审用了 Skill？')),
+  node('p',t('Same README. Same Haiku model. Only one review used Show Receipts.','同一份 README，同一个 Haiku 模型。只有一份评审用了 Show Receipts。'),'intro'));
+ hero.append(intro,$('mascots').content.cloneNode(true));
+ const claim=node('div',null,'claim');
+ claim.append(node('span',local(pair.name)+' · README'),node('strong',t('“','「')+local(pair.claim)+t('”','」')));
+ const grid=node('div',null,'grid'),links=node('div',null,'links');
+ for(const i of [0,1]){
+  const arm=Number(i===skill),entry=pair.reviews[arm];
+  const card=action(null,()=>choose(i),'choice'),top=node('span',null,'row');
+  card.id='choice-'+letters[i];
+  const label=arm?t('With skill','用了 Skill'):t('Baseline','未用 Skill');
+  top.append(node('span',letters[i],'letter'),node('span',result?label:t('Choose '+letters[i],'选择 '+letters[i]),'name'));
+  if(result){
+   card.disabled=true;
+   if(arm)card.classList.add('skill');
+   if(i===result.pick){
+    if(!arm)card.classList.add('wrong');
+    top.append(node('span',(arm?'✓ ':'× ')+t('Your pick','你的选择')));
+   }
+   const file=pair.id+'_'+letters[arm]+'.md';
+   links.append(link(archive+'runs/'+file+'?plain=1#L'+entry.line,letters[i]+t(' · Original',' · 原文')+' L'+entry.line+' ↗'));
+  }
+  card.append(top,node('span',local(entry.text)));
+  grid.append(card);
+ }
+ game.append(hero,claim,grid);
+ if(result){
+  const reveal=node('section',null,'reveal'),notes=node('div');
+  const title=node('h2',(result.correct?t('Correct! ','答对了！'):t('Missed it. ','猜错了。'))+letters[skill]+t(' used Show Receipts.',' 用了 Show Receipts。'),result.correct?'':'missText');
+  title.tabIndex=-1;
+  notes.append(title,node('p',local(pair.notes)),links);
+  const btn=action(index===deck.length-1?t('See score →','查看成绩 →'):t('Next round →','下一题 →'),next,'btn main');btn.id='next';
+  reveal.append(notes,btn);game.append(reveal);
+ }
+ game.append(node('p',t('English translations of archived excerpts · Switch to 中文 for the originals.','历史评审的中文原文摘录，可切换英文译文。')+(result?'':t(' Pick A or B.','请选择 A 或 B。')),'meta'));
+}
+function finish(game){
+ const end=node('div',null,'end'),col=node('div'),ticket=node('section',null,'ticket');
+ const score=results.filter(r=>r.correct).length+' / '+deck.length;
+ ticket.append(node('div','>_ Skill Arena   /   BLIND TEST','row'),heading(score),node('p',t('Reviews correctly identified','正确识别使用 Skill 的评审')));
+ const checks=node('div',null,'checks');
+ deck.forEach(({pair,skill},i)=>{
+  const {correct,pick}=results[i];
+  const row=node('div',null,'row'+(correct?'':' fail'));
+  row.append(node('span',(correct?'✓ ':'× ')+local(pair.name)),node('span',t('You ','你选了 ')+letters[pick]+' · Skill '+letters[skill]));
+  checks.append(row);
+ });
+ const ticketLink=link(home+'blind.html'+t('','?lang=zh'),'panglezym.github.io/skill-arena');
+ ticketLink.style.cssText='display:block;margin-top:14px;color:#aff4c7;font:12px var(--mono);text-decoration:none;overflow-wrap:anywhere';
+ ticket.append(checks,ticketLink);col.append(ticket);
+ const text=t('I scored '+score+' on Skill Arena. Can you spot which Haiku review used Show Receipts? ','我在 Skill Arena 盲测里答对了 '+score+' 题。你能认出哪份 Haiku 评审用了 Show Receipts 吗？')+home+'blind.html'+t('','?lang=zh');
+ const area=node('textarea',null);area.rows=3;area.readOnly=true;area.value=text;area.setAttribute('aria-label',t('Score to share','成绩分享文案'));
+ const actions=node('div',null,'actions'),status=node('p','','note');
+ status.setAttribute('role','status');
+ const copy=action(t('Copy score & link','复制成绩和链接'),async()=>{
+  try{
+   await navigator.clipboard.writeText(text);
+   status.textContent=t('Copied.','复制成功。');
+  }catch{
+   area.focus();area.select();
+   status.textContent=t('Text selected. Copy it from the box below.','文案已选中，请手动复制。');
+  }
+ },'btn main');
+ copy.id='copy';
+ const replay=action(t('Play again ↻','再玩一次 ↻'),next);replay.id='replay';
+ actions.append(copy,replay);col.append(actions,status,area);
+ const info=node('div');
+ info.append(node('h2',t('What changed across all six cases?','完整六个案例有何变化？')),
+ node('p',t('With the skill, the share of on-topic findings rose from 72.3% to 90.9%. Recall rose by 2 percentage points, short of the 10-point target.','使用 Skill 后，范围内条目占比从 72.3% 升至 90.9%。核心问题召回率提高了 2 个百分点，未达到预设的 10 个百分点。')));
+ const table=node('table');
+ const hdr=table.createTHead().insertRow();
+ for(const name of [t('Haiku','指标'),t('Baseline','未用 Skill'),t('With skill','用了 Skill')])hdr.append(node('th',name));
+ const body=table.createTBody();
+ for(const [name,a,b] of [[t('In scope','范围内条目'),'73/101','80/88'],[t('Off topic','范围外条目'),'28','8'],[t('Core issues found','核心问题命中'),'49/50','50/50']]){
+  const tr=body.insertRow();tr.append(node('th',name),node('td',a),node('td',b));
+ }
+ const links=node('div',null,'links');
+ links.append(link(home,t('Explore all six cases ↗','查看六个案例 ↗')),link(archive+'结果.md',t('Scoring notes ↗','计分记录 ↗')));
+ info.append(table,node('p',$('limits').textContent,'note'),links);
+ end.append(col,info);game.append(end);
+}
+function draw(){
+ document.documentElement.lang=t('en','zh-CN');
+ document.title=t('Blind test','盲测挑战')+' · Skill Arena';
+ $('lang').lang=t('zh-CN','en');$('lang').textContent=t('中文','English');
+ $('report').textContent=t('Full report ↗','完整报告 ↗');
+ $('install').textContent=t('Install Show Receipts ↗','安装 Show Receipts ↗');
+ $('submit').textContent=t('Suggest a challenge ↗','提交新题 ↗');
+ $('about').textContent=t('Trial details & license','历史评测与许可');
+ $('limits').textContent=t('Archived trial, 24 Oct 2026. Six READMEs, one run per condition, one scorer (Claude). Three cases were synthetic. The original skill was applied manually. One false alarm was disputed. Your guesses are separate from these results. No new model runs.','历史评测于 2026 年 10 月 24 日进行。共六份 README，其中三份为虚构案例，每组每例跑一次，由同一位评审（Claude）计分。原版 Skill 手动应用，一处误报判定有争议。猜题成绩不计入评测，本次未重跑模型。');
+ $('license').replaceChildren(link('https://polyformproject.org/licenses/noncommercial/1.0.0','Skill Arena · PolyForm Noncommercial 1.0.0'),document.createTextNode(' · '),link('https://github.com/panglezym/show-receipts/blob/'+revision+'/LICENSE','Show Receipts · MIT'));
+ $('round').textContent=index===deck.length?t('Results','成绩'):t('Round ','第 ')+(index+1)+' / '+deck.length+t('',' 题');
+ $('progress').replaceChildren(...deck.map((_,i)=>node('i',null,results[i]?(results[i].correct?'pass':'miss'):i===index?'active':'')));
+ const game=$('game');game.replaceChildren();
+ if(index===deck.length)finish(game);else question(game);
+}
+$('lang').onclick=()=>{zh=!zh;draw()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.tagName==='TEXTAREA')return;
+ if(/^[ab]$/i.test(e.key))choose(letters.indexOf(e.key.toUpperCase()));
+});
+start();
+</script>
+</body>
+</html>

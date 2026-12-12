@@ -2,6 +2,19 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Explore a paired evaluation and compare how the same model reviewed six READMEs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skill Arena · Did the skill help?">
+<meta property="og:description" content="Explore a paired evaluation and compare how the same model reviewed six READMEs.">
+<meta property="og:url" content="https://panglezym.github.io/skill-arena/">
+<meta property="og:image" content="https://panglezym.github.io/skill-arena/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skill Arena interactive demo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skill Arena · Did the skill help?">
+<meta name="twitter:description" content="Explore a paired evaluation and compare how the same model reviewed six READMEs.">
+<meta name="twitter:image" content="https://panglezym.github.io/skill-arena/social.png">
 <title>Skill Arena</title>
 <style>
 :root{--paper:#fffef9;--bg:#f3f3ed;--ink:#202f2b;--green:#106b53;--win:#f1f1e9;--muted:#5b6964;--edge:#d9dcd2;--primary:#137b5c;--lost:#da7347;--soft:#e0f1de;--faint:#f6f7f1;--line:#b0b7a9;--smoke:#9ea99e;--spark:#338466;--dots:#dadfd6;--shade:#26383130;--shadow:#c2d7bf;--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -47,9 +60,16 @@ summary::-webkit-details-marker{display:none}.cols{cursor:default;font:12px var(
 @media(max-width:740px){.readout{display:block}.switcher{flex-wrap:wrap;padding-bottom:10px;gap:9px}#views{width:100%;gap:24px}#views button{padding:12px 0}#groups button{font-size:12px}.hero{padding-block:23px}.desk{width:31%}.cmd,#context{font-size:11px}.chartrow{padding:14px 0}#headline{margin-bottom:6px}#headline p{max-width:unset}.meta{margin-top:16px;gap:7px 20px}.content{padding-top:21px}.cols{display:none}.case summary{grid-template-columns:1fr auto 14px;gap:4px 9px;padding:13px 2px}.case summary b{grid-column:1/2}.case summary .change{grid-column:2;grid-row:1}.case summary>i{grid-column:3;grid-row:1/3}.case summary>span:nth-child(2){grid-row:2;grid-column:1/3;font-size:13px;color:var(--muted)}.case summary>span:nth-child(3){display:none}.case summary .track{display:none}.mini{display:inline;font:13px var(--mono)}.pair{grid-template-columns:1fr}.extra{padding:13px}.records{gap:5px}.brand{font-size:18px}.logo{width:30px;height:28px}header{padding:13px 0}nav button{padding:7px 9px;font-size:12px;gap:5px}#theme{padding:4px;margin-right:0}.chrome{font-size:11px;padding:10px 13px}.lights{gap:5px}.lights i{height:9px;width:9px}.status{font-size:0}.status:before{margin:0}.records small{font-size:11px}footer{flex-wrap:wrap;font-size:12px}.legend{font-size:11px}}
 @media(max-width:560px){main,header{width:calc(100% - 24px)}.brand{gap:7px;letter-spacing:-1.05px}.hero{position:relative;display:block;padding:18px 5% 17px}.desk{position:absolute;width:32%;max-width:129px;bottom:12px;right:3.4%}#wordmark{width:100%;margin:14px 0 19px}.cmd{font-size:12px}#context{width:63%;min-height:53px;text-wrap:balance;font-size:12px;line-height:1.65;display:flex;align-items:center}.chrome{grid-template-columns:1fr 3fr 1fr;text-align:center}#headline h2{font-size:27px}#headline p{font-size:14px}.readout .score{font-size:27px}.chartrow{grid-template-columns:1fr 81px}.records h2{font-size:19px}.case summary b{font-size:14px}.case summary .change{font-size:13px}.pixels{gap:2px}.pixels i{height:7px}.meta{font-size:11.5px}.chartlabel,.chartlabel small{font-size:12px}.chartlabel{flex-wrap:wrap;gap:2px}.legend{gap:6px 9px}.pair p{font-size:12px}h1{font-size:30px}footer small{font-size:11px}.hero:not(.archive) h1{font-size:25px}.hero:not(.archive) .desk{display:none}.hero:not(.archive) #context{width:100%;min-height:0}.meta span{width:100%}}
 @media(max-width:365px){.brand{font-size:15px}nav{gap:4px}nav button{font-size:11px;padding:7px}nav button svg{display:none}#theme svg{display:block}.chrome{font-size:10px}.records small{font-size:10px}.records h2{font-size:17px}.chartrow{grid-template-columns:minmax(0,1fr) 71px}.readout .score{font-size:24px}.case summary .change{font-size:12px}}
-@media print{*{print-color-adjust:exact}body{background:white}header nav,.lights,#groups button[aria-pressed=false]{display:none}main,header{width:100%}main{box-shadow:none}.case,.readout{break-inside:avoid}}
+.project{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font:600 13px var(--mono)}
+.project a{text-decoration:none}.project a:hover{text-decoration:underline}
+.project .play{padding:10px 14px;color:var(--paper);background:var(--green);border-radius:6px}
+@media(max-width:860px){header{flex-wrap:wrap}.project{order:3;width:100%;padding-top:2px}.project .play{margin-right:auto}}
+@media(max-width:430px){.project{gap:10px;font-size:12px}.project .play{padding:10px 8px}}
+@media(max-width:365px){.project{gap:6px;font-size:11px}.project .play{padding:10px 6px}}
+@media print{.project{display:none}*{print-color-adjust:exact}body{background:white}header nav,.lights,#groups button[aria-pressed=false]{display:none}main,header{width:100%}main{box-shadow:none}.case,.readout{break-inside:avoid}}
 </style>
 <header><div class="brand"><span class="logo"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5l6 6-6 6M12 17h9"/></svg></span>Skill Arena</div>
+<nav class="project" aria-label="Project"><a class="play" href="https://panglezym.github.io/skill-arena/blind.html" target="_blank" rel="noopener noreferrer">Play blind test →</a><a href="https://github.com/panglezym/skill-arena" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://github.com/panglezym" target="_blank" rel="noopener noreferrer">@panglezym</a></nav>
 <nav aria-label="Export and theme"><button id="theme" aria-label="Switch color theme" title="Switch color theme"></button><button id="csv" title="Export current cases" aria-label="Export CSV"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CSV</button><button id="json" title="Save complete experiment" aria-label="Save JSON"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> JSON</button></nav></header>
 <main>
 <div class="chrome"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span id="kind"></span><div class="status">OFFLINE</div></div>
